@@ -1,0 +1,29 @@
+name: Deploy via SFTP for BAT PWA
+on:
+  push:
+    branches:
+      - master
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Deploy files via SFTP
+        uses: pressidium/lftp-mirror-action@v1
+        with:
+          host: 152.42.249.90
+          port: 22
+          user: root
+          pass: BAT@2024bat
+          localDir: '.'
+          remoteDir: '/var/www/batcanteen.com/public_html/bat_pwa/'
+          reverse: true
+          onlyNewer: true
+          settings: 'sftp:auto-confirm=yes'
+          ignoreFile: '.lftp_ignore'
+          options: '--verbose'
